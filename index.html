@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Smart Factory AI Inspector public showcase: AI-assisted steel surface inspection with human QC review and traceable evidence. Static public preview.">
+  <meta name="theme-color" content="#1F252B">
+  <title>Smart Factory AI Inspector | Public Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F252B'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23F5B942'%3ESF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="page page-home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Smart Factory AI Inspector home">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>
+          <span class="brand-name">Smart Factory AI Inspector</span>
+          <span class="brand-sub">Public showcase · Phase 1</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#overview" aria-current="page">Overview</a>
+        <a class="nav-link" href="how-it-works.html">How It Works</a>
+        <a class="nav-link" href="dashboard.html">Explore Dashboard</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="preview-badge">Public preview</span>
+        <a class="btn btn-primary btn-small" href="dashboard.html">Open dashboard <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-shell">
+      <section class="hero" id="overview" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> Public showcase · Phase 1</p>
+          <h1 id="hero-title">Inspection intelligence with a human in the loop.</h1>
+          <p class="lede">Smart Factory AI Inspector combines YOLOv8s defect detection, optional OCR, traceable evidence and explicit human QC review in one industrial workflow.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="dashboard.html">Explore dashboard <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="how-it-works.html">How it works</a>
+          </div>
+          <p class="hero-note">Static public preview · No upload, live inference or OCR</p>
+        </div>
+
+        <div class="console-card" role="img" aria-label="Illustrative sample inspection console showing synthetic record INS-1053 with two detections and a pending human review">
+          <div class="console-bar">
+            <span class="console-bar-label">Illustrative inspection console</span>
+            <span class="chip chip-amber">Synthetic sample</span>
+          </div>
+          <div class="console-screen">
+            <div class="console-meta">
+              <div>
+                <strong>INS-1053</strong>
+                <span>synthetic_plate_07.png · 09:58 UTC</span>
+              </div>
+              <span class="chip chip-green">AI findings</span>
+            </div>
+            <div class="scan-frame" aria-hidden="true">
+              <span class="frame-label">Sample frame · not a dataset image</span>
+              <span class="scan-box scan-box-a"><span>scratches 0.63</span></span>
+              <span class="scan-box scan-box-b"><span>patches 0.51</span></span>
+            </div>
+            <div class="console-foot">
+              <span class="chip">QC pending</span>
+              <span class="chip">CPU profile</span>
+              <span class="chip">OCR text detected</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="public-notice" role="note">
+        <span class="public-notice-mark" aria-hidden="true">PUBLIC</span>
+        <p><strong>Public preview status:</strong> this site uses static, synthetic sample records. Upload, live model inference, OCR execution and database writes are not active. Live AI and OCR remain unavailable pending rights, licensing and backend hosting clearance. The verified local system is separate from this static showcase.</p>
+      </div>
+
+      <section class="section" aria-labelledby="snapshot-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">System snapshot</p>
+            <h2 id="snapshot-title">One workflow, four foundations.</h2>
+            <p>A reviewable inspection record connects model findings, optional label text, human judgment and stored evidence.</p>
+          </div>
+        </div>
+
+        <div class="tile-grid">
+          <article class="tile">
+            <span class="tile-index">01 / detection</span>
+            <strong>06</strong>
+            <h3>Defect Classes</h3>
+            <p>Crazing, inclusion, patches, pitted surface, rolled-in scale and scratches from the NEU-DET task.</p>
+          </article>
+          <article class="tile">
+            <span class="tile-index">02 / vision</span>
+            <strong>YOLOv8s</strong>
+            <h3>AI Inspection</h3>
+            <p>Object detection returns class, confidence and box evidence. No detection is not a defect-free guarantee.</p>
+          </article>
+          <article class="tile">
+            <span class="tile-index">03 / decision</span>
+            <strong>Human</strong>
+            <h3>QC Human Review</h3>
+            <p>Accept, reject or reopen explicitly. AI findings and human disposition remain separate records.</p>
+          </article>
+          <article class="tile">
+            <span class="tile-index">04 / evidence</span>
+            <strong>SQLite</strong>
+            <h3>DB Traceability</h3>
+            <p>Normalized inspection records, append-only review history and filesystem evidence keep the loop auditable.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="highlights-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Capability highlights</p>
+            <h2 id="highlights-title">Built for evidence, not guesswork.</h2>
+          </div>
+          <a class="btn btn-secondary btn-small" href="how-it-works.html">See the full workflow <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="highlight-grid">
+          <article class="highlight">
+            <span class="highlight-number" aria-hidden="true">01</span>
+            <h3>Evidence-first by default</h3>
+            <p>Each sample record keeps the AI result, optional OCR text, review state and artifact references together. The public preview shows the structure, not private files.</p>
+          </article>
+          <article class="highlight">
+            <span class="highlight-number" aria-hidden="true">02</span>
+            <h3>Human judgment stays explicit</h3>
+            <p>QC decisions are deliberate actions with a review history. A model finding is not treated as a final quality decision, and a reviewer label is not an authenticated identity.</p>
+          </article>
+          <article class="highlight">
+            <span class="highlight-number" aria-hidden="true">03</span>
+            <h3>Local-first, preview-safe</h3>
+            <p>The verified local stack runs behind loopback boundaries. This showcase is a separate static surface with synthetic records and no model, database or upload path.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="cta-title">
+        <div class="cta-panel">
+          <div>
+            <p class="section-kicker">Continue exploring</p>
+            <h2 id="cta-title">Walk the inspection loop.</h2>
+            <p>See how image input, AI detection, OCR, human review, traceability and analytics fit together, then open the sample dashboard.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-secondary" href="how-it-works.html">How it works</a>
+            <a class="btn btn-primary" href="dashboard.html">Explore dashboard <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Smart Factory AI Inspector · Public showcase Phase 1 · Static sample data only.</p>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="dashboard.html">Explore Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

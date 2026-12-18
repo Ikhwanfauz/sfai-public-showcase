@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore the Smart Factory AI Inspector sample dashboard: seven sections, synthetic inspection records, QC review exploration and verified evaluation metrics.">
+  <meta name="theme-color" content="#1F252B">
+  <title>Explore Dashboard | Smart Factory AI Inspector</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F252B'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23F5B942'%3ESF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+</head>
+<body class="dashboard-page">
+  <a class="skip-link" href="#dash-content">Skip to dashboard content</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden;">
+    <symbol id="icon-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.4"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.4"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.4"/></symbol>
+    <symbol id="icon-scan" viewBox="0 0 24 24"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><rect x="8" y="8" width="8" height="8" rx="1.2"/></symbol>
+    <symbol id="icon-queue" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6.2 5 7l1.5-2M4 12.2l1 .8 1.5-2M4 18.2l1 .8 1.5-2"/></symbol>
+    <symbol id="icon-records" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a.5.5 0 0 1-.5.5h-11A.5.5 0 0 1 6 20V3.5Z"/><path d="M14 3.5v4h4M9 12h6M9 16h6"/></symbol>
+    <symbol id="icon-analytics" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6M20 16V6"/></symbol>
+    <symbol id="icon-model" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><path d="M4 7h8M16 7h4M4 12h3M11 12h9M4 17h8M16 17h4"/><circle cx="14" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  </svg>
+
+  <div class="dashboard-shell" id="dashboard-shell">
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Dashboard navigation">
+      <a class="dash-brand" href="index.html" aria-label="Smart Factory AI Inspector home">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>
+          <span class="brand-name">Smart Factory AI Inspector</span>
+          <span class="brand-sub">Explore dashboard</span>
+        </span>
+      </a>
+
+      <div class="sidebar-preview">
+        <span class="dot" aria-hidden="true"></span>
+        <div>
+          <strong>Public preview</strong>
+          <span>Static synthetic data. No live inference, upload, OCR or persistence. Live AI/OCR pending rights, licensing and backend hosting clearance.</span>
+        </div>
+      </div>
+
+      <nav class="dash-nav" aria-label="Dashboard sections">
+        <button type="button" data-nav="overview" aria-controls="section-overview" aria-current="page">
+          <span class="nav-icon" aria-hidden="true"><svg><use href="#icon-grid"></use></svg></span>
+          <span class="nav-label">Overview</span>
+        </button>
+        <button type="button" data-nav="inspection-station" aria-controls="section-inspection-station">
+          <span class="nav-icon" aria-hidden="true"><svg><use href="#icon-scan"></use></svg></span>
+          <span class="nav-label">Inspection Station</span>
+        </button>
+        <button type="button" data-nav="review-queue" aria-controls="section-review-queue">
+          <span class="nav-icon" aria-hidden="true"><svg><use href="#icon-queue"></use></svg></span>
+          <span class="nav-label">Review Queue</span>
+          <span class="nav-count" id="nav-pending-count" aria-label="Pending sample reviews">5</span>
+        </button>
+        <button type="button" data-nav="inspection-records" aria-controls="section-inspection-records">
+          <span class="nav-icon" aria-hidden="true"><svg><use href="#icon-records"></use></svg></span>
+          <span class="nav-label">Inspection Records</span>
+          <span class="nav-count" id="nav-records-count" aria-label="Sample records">12</span>
+        </button>
+        <button type="button" data-nav="quality-analytics" aria-controls="section-quality-analytics">
+          <span class="nav-icon" aria-hidden="true"><svg><use href="#icon-analytics"></use></svg></span>
+          <span class="nav-label">Quality Analytics</span>
+        </button>
+        <button type="button" data-nav="model-evaluation" aria-controls="section-model-evaluation">
+          <span class="nav-icon" aria-hidden="true"><svg><use href="#icon-model"></use></svg></span>
+          <span class="nav-label">Model Evaluation</span>
+        </button>
+        <button type="button" data-nav="system-settings" aria-controls="section-system-settings">
+          <span class="nav-icon" aria-hidden="true"><svg><use href="#icon-settings"></use></svg></span>
+          <span class="nav-label">System Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <a href="index.html">← Back to showcase overview</a>
+        <a href="how-it-works.html">How it works</a>
+        <p>Sample data resets on reload. No private files, weights or datasets are loaded.</p>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" data-sidebar-close aria-hidden="true"></div>
+
+    <div class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="dash-menu-button" type="button" data-sidebar-toggle aria-expanded="false" aria-controls="dash-sidebar" aria-label="Open dashboard navigation">
+            <svg aria-hidden="true"><use href="#icon-menu"></use></svg>
+          </button>
+          <span class="brand-mark topbar-brand" aria-hidden="true">SF</span>
+          <div>
+            <p class="topbar-kicker">Public showcase · Explore dashboard</p>
+            <p class="topbar-title" id="topbar-title" aria-live="polite">Overview</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <span class="topbar-status">Public preview · live inference disabled</span>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-content">
+        <h1 class="sr-only">Smart Factory AI Inspector — Explore Dashboard</h1>
+        <!-- 1. Overview -->
+        <section class="dash-section" id="section-overview" data-section="overview" aria-labelledby="overview-heading">
+          <div class="section-intro">
+            <div>
+              <p class="section-kicker">Operations snapshot</p>
+              <h2 id="overview-heading">Overview</h2>
+              <p>All figures below are derived from 12 synthetic sample records held in browser memory. They demonstrate interface structure and consistency, not factory performance.</p>
+            </div>
+            <div class="section-intro-actions">
+              <button class="btn btn-secondary btn-small" type="button" data-action="reset-sample">Reset sample data</button>
+              <button class="btn btn-primary btn-small" type="button" data-goto="review-queue">Review queue <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <p class="kpi-label">Sample inspections</p>
+              <p class="kpi-value" id="overview-total">12</p>
+              <p class="kpi-meta">Synthetic sample records</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Defect-bearing</p>
+              <p class="kpi-value amber" id="overview-detected">9</p>
+              <p class="kpi-meta" id="overview-detected-meta">9 of 12 · 75% of samples</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Pending review</p>
+              <p class="kpi-value" id="overview-pending">5</p>
+              <p class="kpi-meta" id="overview-pending-meta">Awaiting explicit human QC</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">QC acceptance</p>
+              <p class="kpi-value" id="overview-acceptance">71%</p>
+              <p class="kpi-meta" id="overview-acceptance-meta">5 accepted of 7 reviewed</p>
+            </article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Defect distribution</h3>
+                  <p>Detection boxes by class across the synthetic sample set.</p>
+                </div>
+                <span class="chip">Boxes</span>
+              </div>
+              <div class="chart" id="overview-class-chart" role="group" aria-label="Sample detection boxes by defect class"></div>
+              <p class="chart-note" id="overview-class-note">11 boxes across 9 defect-bearing sample records. Counts are boxes, not unique images.</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Review status</h3>
+                  <p>Human QC state, separate from AI findings.</p>
+                </div>
+                <span class="chip">Sample</span>
+              </div>
+              <div class="review-split" id="overview-review-split" role="group" aria-label="Sample QC review status counts"></div>
+              <p class="chart-note">Preview decisions in this demo update these counts in browser memory only. Reload resets them.</p>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Recent sample records</h3>
+                <p>Newest synthetic records in the current showcase state.</p>
+              </div>
+              <button class="btn btn-secondary btn-small" type="button" data-goto="inspection-records">All records <span class="arrow" aria-hidden="true">→</span></button>
+            </div>
+            <div id="overview-recent"></div>
+          </article>
+        </section>
+
+        <!-- 2. Inspection Station -->
+        <section class="dash-section" id="section-inspection-station" data-section="inspection-station" aria-labelledby="station-heading" hidden>
+          <div class="section-intro">
+            <div>
+              <p class="section-kicker">Inspection station</p>
+              <h2 id="station-heading">Inspection Station</h2>
+              <p>Live image submission is disabled in this public preview. Use the selector to load a synthetic sample record and inspect its stored structure.</p>
+            </div>
+            <div class="section-intro-actions">
+              <span class="status-pill status-pending">Upload disabled</span>
+            </div>
+          </div>
+
+          <div class="station-grid">
+            <article class="panel">
+              <div class="dropzone-disabled" role="note">
+                <div>
+                  <strong>Live inference and upload are disabled in this public preview</strong>
+                  <p>No image leaves your browser and no model runs here. In the local prototype, validated images enter the bounded CPU/GPU inspection path.</p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field">
+                  <label for="station-record-select">Load synthetic sample record</label>
+                  <select id="station-record-select" aria-describedby="station-select-note"></select>
+                </div>
+              </div>
+              <p class="chart-note" id="station-select-note">Selecting a record reads static sample data only. No upload, OCR or inference is triggered.</p>
+
+              <div class="record-detail" id="station-detail" style="margin-top:1rem;"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Public preview boundary</h3>
+                  <p>What is and is not active on this page.</p>
+                </div>
+              </div>
+              <ul class="boundary-list">
+                <li><span class="mark">×</span><span>Image upload and multipart requests are disabled.</span></li>
+                <li><span class="mark">×</span><span>No YOLOv8s model, dataset image or weight is loaded or executed.</span></li>
+                <li><span class="mark">×</span><span>OCR text shown comes from synthetic sample fields.</span></li>
+                <li><span class="mark">×</span><span>No SQLite database or filesystem artifact is written.</span></li>
+                <li><span class="mark">✓</span><span>Sample records, QC review and analytics are interactively explorable in browser memory.</span></li>
+                <li><span class="mark">✓</span><span>Future live integration remains a separate, reviewed runtime boundary, pending rights, licensing and backend hosting clearance.</span></li>
+              </ul>
+              <p class="readonly-note">A real local deployment requires explicit storage preparation, approval and security review. Nothing on this static page connects to it.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 3. Review Queue -->
+        <section class="dash-section" id="section-review-queue" data-section="review-queue" aria-labelledby="review-heading" hidden>
+          <div class="section-intro">
+            <div>
+              <p class="section-kicker">Human QC</p>
+              <h2 id="review-heading">Review Queue</h2>
+              <p>Sample records awaiting a human decision. Actions here are a clearly labelled preview, kept only in browser memory and reset on reload.</p>
+            </div>
+            <div class="section-intro-actions">
+              <button class="btn btn-secondary btn-small" type="button" data-action="reset-sample">Reset sample data</button>
+            </div>
+          </div>
+
+          <div class="review-layout">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Pending sample records</h3>
+                  <p id="review-queue-count">5 awaiting review</p>
+                </div>
+                <span class="status-pill status-pending">Preview</span>
+              </div>
+              <div class="review-list" id="review-queue-list"></div>
+            </article>
+
+            <article class="panel" id="review-detail"></article>
+          </div>
+        </section>
+
+        <!-- 4. Inspection Records -->
+        <section class="dash-section" id="section-inspection-records" data-section="inspection-records" aria-labelledby="records-heading" hidden>
+          <div class="section-intro">
+            <div>
+              <p class="section-kicker">Sample store</p>
+              <h2 id="records-heading">Inspection Records</h2>
+              <p>Explore all synthetic sample records. Filter by QC status or search an ID, class or stored sample OCR text; select any row to view its details.</p>
+            </div>
+            <div class="section-intro-actions">
+              <button class="btn btn-secondary btn-small" type="button" data-action="reset-sample">Reset sample data</button>
+            </div>
+          </div>
+
+          <div class="records-toolbar">
+            <div class="field search">
+              <label for="records-search">Search sample records</label>
+              <input id="records-search" type="search" placeholder="ID, defect class or OCR text" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="records-status">QC status</label>
+              <select id="records-status">
+                <option value="ALL">All sample records</option>
+                <option value="PENDING">Pending review</option>
+                <option value="ACCEPTED">Accepted</option>
+                <option value="REJECTED">Rejected</option>
+              </select>
+            </div>
+            <button class="btn btn-secondary btn-small" type="button" data-action="clear-filters">Clear filters</button>
+          </div>
+
+          <div class="records-layout">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Sample inspection history</h3>
+                  <p id="records-result-count">12 sample records</p>
+                </div>
+                <span class="chip">Synthetic</span>
+              </div>
+              <div id="records-table"></div>
+            </article>
+            <article class="panel record-detail" id="records-detail"></article>
+          </div>
+        </section>
+
+        <!-- 5. Quality Analytics -->
+        <section class="dash-section" id="section-quality-analytics" data-section="quality-analytics" aria-labelledby="analytics-heading" hidden>
+          <div class="section-intro">
+            <div>
+              <p class="section-kicker">Derived from sample data</p>
+              <h2 id="analytics-heading">Quality Analytics</h2>
+              <p>Every figure is recalculated from the current in-memory synthetic records. These are interface demonstration values, not production quality or financial results.</p>
+            </div>
+            <div class="section-intro-actions">
+              <button class="btn btn-secondary btn-small" type="button" data-action="reset-sample">Reset sample data</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card">
+              <p class="kpi-label">Sample records</p>
+              <p class="kpi-value" id="analytics-total">12</p>
+              <p class="kpi-meta">Denominator for share figures</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Defect-bearing</p>
+              <p class="kpi-value amber" id="analytics-detected">9</p>
+              <p class="kpi-meta" id="analytics-detected-meta">9 of 12 sample records</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Detection boxes</p>
+              <p class="kpi-value" id="analytics-boxes">11</p>
+              <p class="kpi-meta">Sum of stored detections in samples</p>
+            </article>
+            <article class="kpi-card">
+              <p class="kpi-label">Reviewed</p>
+              <p class="kpi-value" id="analytics-reviewed">7</p>
+              <p class="kpi-meta" id="analytics-reviewed-meta">5 accepted · 2 rejected</p>
+            </article>
+          </div>
+
+          <div class="analytics-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>AI detection boxes by class</h3>
+                  <p>Counts are boxes, not unique images. A sample can contain multiple classes.</p>
+                </div>
+                <span class="chip">11 total</span>
+              </div>
+              <div class="chart" id="analytics-class-chart" role="group" aria-label="Sample detection boxes by defect class"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>QC review outcomes</h3>
+                  <p>Human review state only; AI findings are not modified by a QC action.</p>
+                </div>
+                <span class="chip">Separate</span>
+              </div>
+              <div class="review-split" id="analytics-review-split" role="group" aria-label="Sample QC review status counts"></div>
+              <p class="chart-note" id="analytics-acceptance-note">Acceptance share uses reviewed sample records as its denominator. Pending records are excluded until a preview decision is made.</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Definitions and sample limits</h3>
+                  <p>How to read these values.</p>
+                </div>
+              </div>
+              <ul class="limitation-list">
+                <li>Defect-bearing count uses the sample AI status; it is not verified material quality.</li>
+                <li>Review labels are sample strings and do not represent authenticated reviewer identities.</li>
+                <li>No normal-product corpus or production distribution exists here; no defect-free or savings claim follows.</li>
+                <li>CSV/export controls are intentionally omitted from this read-only preview.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. Model Evaluation -->
+        <section class="dash-section" id="section-model-evaluation" data-section="model-evaluation" aria-labelledby="evaluation-heading" hidden>
+          <div class="section-intro">
+            <div>
+              <p class="section-kicker">Accepted evidence · static</p>
+              <h2 id="evaluation-heading">Model Evaluation</h2>
+              <p>The retained YOLOv8s reference was evaluated on full original validation and test splits. These numbers are verified local evidence, not results from this public preview.</p>
+            </div>
+            <div class="section-intro-actions">
+              <span class="status-pill status-clear">No live evaluation</span>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card"><span>Validation mAP50</span><strong>0.57230</strong><small>Full validation · 360 images</small></article>
+            <article class="metric-card"><span>Validation mAP50–95</span><strong>0.28608</strong><small>Evaluation conf 0.001 · IoU 0.7</small></article>
+            <article class="metric-card"><span>Test mAP50</span><strong>0.54592</strong><small>Historically exposed test · 180 images</small></article>
+            <article class="metric-card"><span>Test mAP50–95</span><strong>0.26927</strong><small>Not an untouched holdout</small></article>
+          </div>
+
+          <div class="overview-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Full-split evaluation</h3>
+                  <p>Accepted local evaluation of the retained reference weight.</p>
+                </div>
+                <span class="chip">Detections</span>
+              </div>
+              <table class="eval-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Metric</th>
+                    <th scope="col">Validation (360 img / 555 inst)</th>
+                    <th scope="col">Test (180 img / 264 inst)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Precision</td><td>0.45211</td><td>0.48882</td></tr>
+                  <tr><td>Recall</td><td>0.62850</td><td>0.55914</td></tr>
+                  <tr><td>mAP50</td><td>0.57230</td><td>0.54592</td></tr>
+                  <tr><td>mAP50–95</td><td>0.28608</td><td>0.26927</td></tr>
+                </tbody>
+              </table>
+              <p class="chart-note">Evaluation protocol: confidence 0.001, NMS IoU 0.7. Service operating point is different: confidence 0.25, NMS IoU 0.30, image size 640.</p>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <h3>Interpretation limits</h3>
+                  <p>Required context for every metric on this page.</p>
+                </div>
+                <span class="chip">Limits</span>
+              </div>
+              <ul class="limitation-list">
+                <li>The test split was historically exposed during model selection and is not an untouched holdout.</li>
+                <li>Empty labels, class/filename disagreements, uncertain split relationships and weak-class recall limit interpretation.</li>
+                <li>Precision, recall and mAP are detection metrics; they are not defect severity, material certification or commercial savings.</li>
+                <li>The reference model and service thresholds were retained; no newly trained model improvement is claimed.</li>
+                <li>No live inference is executed here, so this page cannot confirm current model behaviour.</li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>OCR pilot evidence</h3>
+                <p>Small synthetic fixture set; not an industrial OCR accuracy claim.</p>
+              </div>
+              <span class="chip">Synthetic text</span>
+            </div>
+            <div class="ocr-pilot">
+              <div><span>Corpus CER</span><strong>0.0858</strong></div>
+              <div><span>Corpus WER</span><strong>0.1176</strong></div>
+              <div><span>Exact text</span><strong>15 / 18</strong></div>
+            </div>
+            <p class="chart-note">Accepted OCR pilot: 18 synthetic text-bearing fixtures plus six no-text images. No-text false positives were 0 / 6. OCR weights remain excluded from the public preview and no OCR is executed on this page.</p>
+          </article>
+        </section>
+
+        <!-- 7. System Settings -->
+        <section class="dash-section" id="section-system-settings" data-section="system-settings" aria-labelledby="settings-heading" hidden>
+          <div class="section-intro">
+            <div>
+              <p class="section-kicker">Read-only configuration</p>
+              <h2 id="settings-heading">System Settings</h2>
+              <p>Visible for transparency only. Public preview settings are locked; nothing on this page can enable inference, upload, OCR or persistence.</p>
+            </div>
+            <div class="section-intro-actions">
+              <span class="status-pill status-pending">Read-only</span>
+            </div>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Effective public-preview configuration</h3>
+                <p>Static showcase · no backend connection</p>
+              </div>
+              <span class="chip">Locked</span>
+            </div>
+            <dl class="settings-list">
+              <div class="settings-row"><dt>Public preview mode <span>Static portfolio surface</span></dt><dd>LOCKED ON</dd></div>
+              <div class="settings-row"><dt>Live model inference <span>No YOLOv8s execution</span></dt><dd class="off">DISABLED</dd></div>
+              <div class="settings-row"><dt>Image upload <span>No files processed or stored</span></dt><dd class="off">DISABLED</dd></div>
+              <div class="settings-row"><dt>OCR execution <span>Stored sample text only</span></dt><dd class="off">DISABLED</dd></div>
+              <div class="settings-row"><dt>Database persistence <span>QC preview updates live in browser memory only</span></dt><dd class="off">DISABLED</dd></div>
+              <div class="settings-row"><dt>Detector identity <span>Reference task profile</span></dt><dd>YOLOv8s · NEU-DET · 6 classes</dd></div>
+              <div class="settings-row"><dt>Reference weights <span>No .pt artifact in this showcase</span></dt><dd>NOT BUNDLED</dd></div>
+              <div class="settings-row"><dt>Sample data <span>In-memory synthetic records</span></dt><dd id="settings-record-count">12 RECORDS</dd></div>
+              <div class="settings-row"><dt>Runtime <span>No framework, build step or dependency</span></dt><dd>HTML / CSS / JS</dd></div>
+              <div class="settings-row"><dt>Hosting scope <span>Static showcase only</span></dt><dd>NO LIVE BACKEND</dd></div>
+              <div class="settings-row"><dt>Reviewer identity <span>Sample reviewer labels only</span></dt><dd>NOT AUTHENTICATED</dd></div>
+            </dl>
+            <p class="readonly-note">Read-only by design. A future live-demo integration would require a separately reviewed backend, security boundary, rights and licensing clearance, hosting approval and explicit owner approval.</p>
+          </article>
+        </section>
+
+        <footer class="dash-footer">
+          <p>Smart Factory AI Inspector · Public showcase Phase 1 · Static synthetic sample data. No upload, inference, OCR, database writes or live backend are active. Live AI and OCR remain unavailable pending rights, licensing and backend hosting clearance. <a href="how-it-works.html">How it works</a> · <a href="index.html">Showcase overview</a></p>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

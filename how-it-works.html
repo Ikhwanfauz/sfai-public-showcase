@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Smart Factory AI Inspector moves an image through AI detection, optional OCR, human QC review, traceability and quality analytics.">
+  <meta name="theme-color" content="#1F252B">
+  <title>How It Works | Smart Factory AI Inspector</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F252B'/%3E%3Ctext x='32' y='42' font-family='Segoe UI,Arial,sans-serif' font-size='28' font-weight='700' text-anchor='middle' fill='%23F5B942'%3ESF%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body class="page page-how">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="Smart Factory AI Inspector home">
+        <span class="brand-mark" aria-hidden="true">SF</span>
+        <span>
+          <span class="brand-name">Smart Factory AI Inspector</span>
+          <span class="brand-sub">Public showcase · Phase 1</span>
+        </span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="index.html#overview">Overview</a>
+        <a class="nav-link" href="how-it-works.html" aria-current="page">How It Works</a>
+        <a class="nav-link" href="dashboard.html">Explore Dashboard</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="preview-badge">Public preview</span>
+        <a class="btn btn-primary btn-small" href="dashboard.html">Open dashboard <span class="arrow" aria-hidden="true">→</span></a>
+        <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="page-shell">
+      <section class="hero" aria-labelledby="page-title" style="grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="pulse-dot" aria-hidden="true"></span> How it works</p>
+          <h1 id="page-title" style="max-width: 16ch;">From surface image to reviewed record.</h1>
+          <p class="lede">Six stages keep AI findings, optional label text, evidence and human judgment in the right places. The public preview demonstrates the workflow with synthetic sample data.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="dashboard.html">Explore dashboard <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-secondary" href="#boundaries">Local vs preview boundary</a>
+          </div>
+        </div>
+
+        <div class="console-card">
+          <div class="console-bar">
+            <span class="console-bar-label">Workflow map</span>
+            <span class="chip chip-amber">Sample only</span>
+          </div>
+          <div class="console-screen">
+            <div class="boundary-list">
+              <div style="display:flex; gap:0.55rem; padding:0.6rem 0; border-bottom:1px solid var(--line);"><span class="mono" style="color:var(--amber);">01</span><span style="color:var(--muted-strong); font-size:0.8rem;">Image input enters the local inspection station</span></div>
+              <div style="display:flex; gap:0.55rem; padding:0.6rem 0; border-bottom:1px solid var(--line);"><span class="mono" style="color:var(--amber);">02</span><span style="color:var(--muted-strong); font-size:0.8rem;">YOLOv8s reports classes, confidence and boxes</span></div>
+              <div style="display:flex; gap:0.55rem; padding:0.6rem 0; border-bottom:1px solid var(--line);"><span class="mono" style="color:var(--amber);">03</span><span style="color:var(--muted-strong); font-size:0.8rem;">Optional CPU OCR reads visible label text</span></div>
+              <div style="display:flex; gap:0.55rem; padding:0.6rem 0; border-bottom:1px solid var(--line);"><span class="mono" style="color:var(--amber);">04</span><span style="color:var(--muted-strong); font-size:0.8rem;">A human accepts, rejects or reopens the record</span></div>
+              <div style="display:flex; gap:0.55rem; padding:0.6rem 0; border-bottom:1px solid var(--line);"><span class="mono" style="color:var(--amber);">05</span><span style="color:var(--muted-strong); font-size:0.8rem;">SQLite and artifacts preserve traceable evidence</span></div>
+              <div style="display:flex; gap:0.55rem; padding:0.6rem 0;"><span class="mono" style="color:var(--amber);">06</span><span style="color:var(--muted-strong); font-size:0.8rem;">Analytics summarize stored records and QC outcomes</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="public-notice" role="note">
+        <span class="public-notice-mark" aria-hidden="true">PUBLIC</span>
+        <p><strong>Preview boundary:</strong> stages 01–06 are implemented in the local prototype, but this static showcase runs no model, accepts no upload, executes no OCR and writes no database records. Live AI and OCR remain unavailable pending rights, licensing and backend hosting clearance.</p>
+      </div>
+
+      <section class="section" aria-labelledby="workflow-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Six workflow stages</p>
+            <h2 id="workflow-title">One loop, clear responsibilities.</h2>
+            <p>Each stage keeps its own output and status. A successful inference is not automatically a persisted record, and a QC decision remains a separate human event.</p>
+          </div>
+        </div>
+
+        <div class="workflow-grid">
+          <article class="workflow-card">
+            <h3>Image Input</h3>
+            <p>An inspector submits one image or a sequential batch. The local API validates file type, byte limits and image dimensions before work begins.</p>
+            <div class="card-tags"><span class="card-tag amber">Local: enabled</span><span class="card-tag">Preview: disabled</span></div>
+          </article>
+
+          <article class="workflow-card">
+            <h3>AI Detection</h3>
+            <p>Reusable YOLOv8s inference reports six NEU-DET classes, per-detection confidence and boxes. Service thresholds are retained: confidence 0.25, IoU 0.30.</p>
+            <div class="card-tags"><span class="card-tag amber">Local: YOLOv8s</span><span class="card-tag">Preview: sample only</span></div>
+          </article>
+
+          <article class="workflow-card">
+            <h3>OCR</h3>
+            <p>Optional English CPU EasyOCR reads visible label or batch text. OCR is lazy and off by default; the public preview shows stored synthetic sample fields only.</p>
+            <div class="card-tags"><span class="card-tag amber">Local: optional</span><span class="card-tag">Preview: disabled</span></div>
+          </article>
+
+          <article class="workflow-card">
+            <h3>Human Review</h3>
+            <p>A reviewer explicitly accepts, rejects or reopens a record. Confirmation and revision checks protect the queue, and review history is append-only.</p>
+            <div class="card-tags"><span class="card-tag amber">Local: persisted</span><span class="card-tag">Preview: in-memory only</span></div>
+          </article>
+
+          <article class="workflow-card">
+            <h3>Traceability</h3>
+            <p>SQLite stores normalized inspection, detection and review records. Original, annotated and JSON artifacts remain scoped evidence rather than arbitrary file paths.</p>
+            <div class="card-tags"><span class="card-tag amber">Local: SQLite + files</span><span class="card-tag">Preview: synthetic records</span></div>
+          </article>
+
+          <article class="workflow-card">
+            <h3>Quality Analytics</h3>
+            <p>Summaries derive from stored records with explicit denominators: inspection counts, AI status, class distribution, pending review load and QC outcomes.</p>
+            <div class="card-tags"><span class="card-tag amber">Local: stored data</span><span class="card-tag">Preview: sample data</span></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="boundaries" aria-labelledby="boundary-title">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Full local vs public preview</p>
+            <h2 id="boundary-title">Same mental model, different runtime boundary.</h2>
+            <p>The public showcase mirrors the interface and workflow language without exposing private infrastructure, weights, datasets or live execution.</p>
+          </div>
+        </div>
+
+        <div class="comparison-grid">
+          <article class="comparison-panel local">
+            <span class="panel-label">Full local workflow</span>
+            <h3>Verified local prototype</h3>
+            <p>Runs on a trusted workstation with explicit prepared storage and the approved reference weight. Local and demo boundaries are enforced separately.</p>
+            <ul class="check-list">
+              <li>Single-image and sequential batch inspection over loopback.</li>
+              <li>Real YOLOv8s CPU or CUDA inference; optional CPU EasyOCR.</li>
+              <li>SQLite records plus scoped artifact storage.</li>
+              <li>Persisted human QC decisions with append-only review history.</li>
+              <li>Analytics and CSV summaries reconciled to stored data.</li>
+              <li>Opt-in localhost-only HTTPS demo with isolated sessions and limits.</li>
+            </ul>
+          </article>
+
+          <article class="comparison-panel preview">
+            <span class="panel-label">This public preview</span>
+            <h3>Static portfolio surface</h3>
+            <p>HTML, CSS and vanilla JavaScript only. Synthetic records live in browser memory and reset on reload; no backend is contacted.</p>
+            <ul class="check-list">
+              <li>No upload, model execution, OCR execution or database writes.</li>
+              <li>QC actions are clearly labelled preview-only and never persisted.</li>
+              <li>Metrics are static accepted evidence with limitations shown.</li>
+              <li>No weights, dataset images, private records or credentials bundled.</li>
+              <li>Future live-demo integration stays behind a separate, reviewed boundary.</li>
+              <li>No live backend or production-readiness claim is made here.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="cta-title">
+        <div class="cta-panel">
+          <div>
+            <p class="section-kicker">Continue</p>
+            <h2 id="cta-title">Open the sample dashboard.</h2>
+            <p>Explore the seven sections, inspect synthetic records, try the review preview and see the verified evaluation metrics with their limits.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-secondary" href="index.html">Back to overview</a>
+            <a class="btn btn-primary" href="dashboard.html">Explore dashboard <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Smart Factory AI Inspector · Public showcase Phase 1 · Static sample data only.</p>
+      <div class="footer-links">
+        <a href="index.html">Overview</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="dashboard.html">Explore Dashboard</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
